@@ -71,9 +71,9 @@ if ("data" in result) {
 
 4.  handleCreateTodo의 경우 data가 성공적으로 불러와졌을 시 `ctx.getPath(undefined)`를 실행하여 새로운 todo를 바로 추가할 수 있도록 입력창을 비운다.
 
-4-1. `ctx.getPath(undefined)` 실행을 finally 안에서 해준다.
+    4-1. `ctx.getPath(undefined)` 실행을 finally 안에서 해준다.
 
-4-2. useEffect의 의존성 배열에 handleCreateTodo를 넣어서 handleCreateTodo가 실행될 때마다 path가 undefined로 바뀌는 것을 감지하여 입력창을 비우는 코드를 실행할 수 있도록 한다. `titleRef.current.value = ""`
+    4-2. useEffect의 의존성 배열에 handleCreateTodo를 넣어서 handleCreateTodo가 실행될 때마다 path가 undefined로 바뀌는 것을 감지하여 입력창을 비우는 코드를 실행할 수 있도록 한다. `titleRef.current.value = ""`
 
         ```
         useEffect(() => {
@@ -85,4 +85,5 @@ if ("data" in result) {
         		handleGetTodoByID();
         	}
         }, [path, handleCraeteTodo]);
+
         ```
