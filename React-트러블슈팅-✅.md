@@ -9,7 +9,7 @@
 `<Router>` 컴포넌트가 `<Routest>` 컴포넌트를 감싸지 않았거나 제 역할을 못하고 있을 때 뜨는 에러.
 React 라우터 v6 에러 (react-router-dom@6.4.3)에 해당한다.
 
-### **해결법**
+### **해결 방법**
 
 1. `<Router>`를 import해온다
 
@@ -53,7 +53,7 @@ setTodos((prevTodos) => {
 
 TodoDetailsWrap.tsx 컴포넌트에서 todo 추가, 수정, 삭제 등 api 요청을 보낸 후 todoList를 불러오는 함수를 호출하지 않았다.
 
-### **해결법**
+### **해결 방법**
 
 1. `handleGetTodoList (todoList를 불러오는 함수)`를 TodoDataContext.tsx 컴포넌트로 옮겨서 data가 성공적으로 불러와졌을 시 action을 dispatch하도록 한다.
 
