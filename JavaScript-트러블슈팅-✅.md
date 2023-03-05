@@ -145,7 +145,7 @@ index.tsx에서 `<App/>` 컴포넌트를 감싼 `<React.StrictMode>` 태그를 �
 
 ## **6. 다음 TODO 리스트 불러오기**
 
-### **1. 객체 array 중 특정 id의 값과 일치하는 요소(객체)의 index 반환하기**
+### **6-1. 객체 array 중 특정 id의 값과 일치하는 요소(객체)의 index 반환하기**
 
 ```
 let idx = todoDatas.findIndex((i) => i.id === path);
@@ -153,7 +153,7 @@ let idx = todoDatas.findIndex((i) => i.id === path);
 
 - todoDatas 중 현재 `path 변수(현재 선택된 todo의 id에 해당)`과 일치하는 id를 가진 요소의 인덱스를 찾아서 변수 `idx`에 저장한다.
 
-### **2. 이전 혹은 다음 todo 불러오기**
+### **6-2. 이전 혹은 다음 todo 불러오기**
 
 ```
 const handlePrevTodo = async () => {
