@@ -1,6 +1,3 @@
-
-## **React** ✅
-
 ## **1. 개별 페이지들이 제대로 라우팅되지 않고 한 페이지 내에서 보일 때**
 
 ### **`useRoutes() may be used only in the context of a <Router> component.`**
