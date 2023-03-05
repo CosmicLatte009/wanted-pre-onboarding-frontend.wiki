@@ -1,5 +1,3 @@
-# **JavaScript** ✅
-
 ## **1. TypeError: Cannot read property of undefined**
 
 ### **문제 원인**
