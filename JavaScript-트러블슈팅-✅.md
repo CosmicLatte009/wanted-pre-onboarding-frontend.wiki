@@ -4,7 +4,7 @@
 
 데이터가 나오기 전에 컴포넌트가 렌더링되거나, value 자체가 없는 경우 에러가 발생한다.
 
-### **해결법 1**
+### **해결 방법 1**
 
 `&` 논리 연산자 사용.
 
@@ -16,10 +16,10 @@ if ("data" in result && titleRef.current && contentRef.current) {
 ```
 
 - 접근해야 하는 단계가 여러개인 경우는 여전히 `undefined` 문제가 있을 수 있다.
-
+ 
 </br>
 
-### **해결법 2**
+### **해결 방법 2**
 
 `?` 옵셔널 체인 연산자 사용.
 
@@ -55,7 +55,7 @@ emailRef.current?.value === ""
 const result = response.json();
 ```
 
-### **해결법**
+### **해결 방법**
 
 response의 데이터에 접근하려면 response를 역직렬화하는 단계에서도 `await`을 앞에 붙여준다.
 
@@ -71,7 +71,7 @@ const result = await response.json();
 
 url에 쿼리스트링이 붙어서 별개 페이지로 인식되어 `token`이 있을 시 HomePage.tsx로 navigate하겠다는 `useEffect 사이드이펙트 함수`를 제대로 실행하지 못한다.
 
-### **해결법**
+### **해결 방법**
 
 1. handleSubmitForm (회원가입 폼 제출) 함수 실행할 때마다 회원가입에 실패하여 `token`을 얻지 못한 경우에는 url에 불필요하게 붙는 쿼리스트링을 제거한다.
 
