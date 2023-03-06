@@ -242,31 +242,3 @@ tsconfing.json에서 `"strictNullChecks"`를 false로 설정.
   }
 }
 ```
-
-</br>
-
-## **CSS** ✅
-
-## **1. 글자가 일정 width 넘으면 말줄임표 사용하도록 하기**
-
-</br>
-
-## **2. flex의 justify-content 적용 안되는 경우**
-
-</br>
-
-## **3. hover 시 바뀌는 이미지**
-
-</br>
-
-## **4. 스크롤바 생성 및 꾸미기**
-
-</br>
-
-## **5. import해온 컴포넌트에 CSS 적용하기**
-
-</br>
-
-## **6. classnames 라이브러리 조건부 스타일링**
-
-</br>
