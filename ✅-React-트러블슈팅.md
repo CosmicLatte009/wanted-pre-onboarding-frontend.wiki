@@ -13,13 +13,13 @@ React 라우터 v6 에러 (react-router-dom@6.4.3)에 해당한다.
 
 1. `<Router>`를 import해온다
 
-```
+```javascript
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom"
 ```
 
 2. App.tsx 컴포넌트에서 `<Routes>`를 `<Router>`로 감싸주면 해결.
 
-```
+```javascript
 function App() {
 	return (
       <Router>
@@ -37,7 +37,7 @@ function App() {
 
 ## **2. 이전 state값에 의지하여 state를 업데이트할 때**
 
-```
+```javascript
 setTodos((prevTodos) => {
     return prevTodos.concat(newTodo);
 });
@@ -57,7 +57,7 @@ TodoDetailsWrap.tsx 컴포넌트에서 todo 추가, 수정, 삭제 등 api 요�
 
 1. `handleGetTodoList (todoList를 불러오는 함수)`를 TodoDataContext.tsx 컴포넌트로 옮겨서 data가 성공적으로 불러와졌을 시 action을 dispatch하도록 한다.
 
-```
+```javascript
 if ("data" in result) {
 				const todoList: TodoData[] = result.data;
 				dispatch({ type: "SET_TODODATAS", payload: todoList });
@@ -75,7 +75,7 @@ if ("data" in result) {
 
     4-2. useEffect의 의존성 배열에 handleCreateTodo를 넣어서 handleCreateTodo가 실행될 때마다 path가 undefined로 바뀌는 것을 감지하여 입력창을 비우는 코드를 실행할 수 있도록 한다. `titleRef.current.value = ""`
 
-        ```
+     ```javascript
         useEffect(() => {
         	if (path === undefined && titleRef.current && contentRef.current) {
         		titleRef.current.value = "";
@@ -86,4 +86,4 @@ if ("data" in result) {
         	}
         }, [path, handleCraeteTodo]);
 
-        ```
+     ```
