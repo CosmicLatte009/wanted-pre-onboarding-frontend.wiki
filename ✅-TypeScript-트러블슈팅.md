@@ -8,7 +8,7 @@ npx tsc --init
 
 ### **tsconfig.json 예시**
 
-```
+```json
 {
 	"compilerOptions": {
 		"target": "es6",
@@ -41,7 +41,7 @@ npx tsc --init
 
 - module.css 파일 import 에러 해결
 
-```
+```javascript
 declare module "*.module.css" {
 	const classes: { [key: string]: string };
 	export default classes;
@@ -50,7 +50,7 @@ declare module "*.module.css" {
 
 - tsx 파일 import 에러 해결
 
-```
+```javascript
 declare module "*.tsx" {
 	import React from "react";
 	const Component: React.FC<any>;
@@ -60,7 +60,7 @@ declare module "*.tsx" {
 
 - ts 파일 import 에러 해결
 
-```
+```javascript
 declare module '*.ts' {
   const content: any;
   export default content;
@@ -91,7 +91,7 @@ declare module '*.ts' {
 
 ### **해결 방법1**
 
-```
+```javascript
 import React from 'react'
 ```
 
@@ -99,7 +99,7 @@ import React from 'react'
 
 ### **해결 방법2**
 
-```
+```json
 {
 	"compilerOptions": {
 		"jsx": "react",
@@ -123,13 +123,13 @@ React.FC는 컴포넌트가 유효한 Rect 엘리먼트를 반환하도록 하�
 
 1. 아래 두가지 방법 중 하나를 택하여 children props 타입을 표기한다.
 
-```
+```javascript
 const TodoDataContextProvider: React.FC<React.PropsWithChildren<{}>> = ({ children }) => {
 	// ...
 };
 ```
 
-```
+```javascript
 const TodoDataContextProvider: React.FC<{ children?: React.ReactNode }> = (props) => {
   // ...
 };
@@ -141,7 +141,7 @@ const TodoDataContextProvider: React.FC<{ children?: React.ReactNode }> = (props
 
 ## **6. 넘겨받는 props가 많은 경우 type 표기 방법**
 
-```
+```javascript
 interface MyProps {
 	children: string;
 	textareaName: string;
@@ -179,7 +179,7 @@ export default TodoDetails;
 
 onClick 이벤트를 props로 넘겨받을 때 type은 `React.MouseEventHandler`로 올바르게 설정해준다.
 
-```
+```javascript
 const TodoDetailsWrap: React.FC<{
 	onClick: React.MouseEventHandler;
 }> = ({ onClick }) => { JSX코드 }
@@ -191,7 +191,7 @@ const TodoDetailsWrap: React.FC<{
 
 tsconfig.json에서 아래와 같이 "strict"가 true로 설정되어 있는 경우, null과 undefined를 엄격하게 관리하기 때문에 잘 발생하는 에러다.
 
-```
+```json
 {
   "compilerOptions": {
   	"stric": true
@@ -203,7 +203,7 @@ tsconfig.json에서 아래와 같이 "strict"가 true로 설정되어 있는 경
 
 `?` 옵셔널 체인 연산자 사용.
 
-```
+```javascript
 emailRef.current?.value === ""
 ```
 
@@ -211,7 +211,7 @@ emailRef.current?.value === ""
 
 `&&` AND 논리 연산자 사용.
 
-```
+```javascript
 if ("data" in result && titleRef.current && contentRef.current) {
   titleRef.current.value = result.data.title;
   contentRef.current.value = result.data.content;
@@ -224,7 +224,7 @@ if ("data" in result && titleRef.current && contentRef.current) {
 
 `||` OR 논리 연산자 사용.
 
-```
+```javascript
 Authorization: localStorage.getItem("userInfo") || ""
 ```
 
@@ -234,7 +234,7 @@ Authorization: localStorage.getItem("userInfo") || ""
 
 tsconfing.json에서 `"strictNullChecks"`를 false로 설정.
 
-```
+```json
 {
   "compilerOptions": {
     "strict": true,
