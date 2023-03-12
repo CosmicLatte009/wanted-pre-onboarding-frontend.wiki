@@ -8,7 +8,7 @@
 
 `&` 논리 연산자 사용.
 
-```
+```javascript
 if ("data" in result && titleRef.current && contentRef.current) {
     titleRef.current.value = result.data.title;
     contentRef.current.value = result.data.content;
@@ -23,7 +23,7 @@ if ("data" in result && titleRef.current && contentRef.current) {
 
 `?` 옵셔널 체인 연산자 사용.
 
-```
+```javascript
 emailRef.current?.value === ""
 ```
 
@@ -36,7 +36,7 @@ emailRef.current?.value === ""
 
 ## **2. 정규 표현식 확인하는 메서드**
 
-```
+```javascript
 정규표현식.test(문자열)
 ```
 
@@ -51,7 +51,7 @@ emailRef.current?.value === ""
 `fetch` 할 때 `async와 await`을 같이 쓰는 경우 response를 역직렬화하는 단계에서도 `await`이 필요하다.
 아래와 같이 `await`을 쓰지 않고 response에 접근하려고 하면 에러가 난다.
 
-```
+```javascript
 const result = response.json();
 ```
 
@@ -59,7 +59,7 @@ const result = response.json();
 
 response의 데이터에 접근하려면 response를 역직렬화하는 단계에서도 `await`을 앞에 붙여준다.
 
-```
+```javascript
 const result = await response.json();
 ```
 
@@ -75,7 +75,7 @@ url에 쿼리스트링이 붙어서 별개 페이지로 인식되어 `token`이 
 
 1. handleSubmitForm (회원가입 폼 제출) 함수 실행할 때마다 회원가입에 실패하여 `token`을 얻지 못한 경우에는 url에 불필요하게 붙는 쿼리스트링을 제거한다.
 
-```
+```javascript
 useEffect(() => {
 		if (localStorage.getItem("userInfo")) {
 			navigate("/");
@@ -87,7 +87,7 @@ useEffect(() => {
 
 2. handleSubmitForm 함수를 useEffect 의존성 배열에 넣으면 무한 렌더링이 되므로 해당 함수를 useCallback()의 첫번째 인수에 전달한다.
 
-```
+```javascript
 	const handleSubmitForm = useCallback(async () => {
 		const url = "http://localhost:8080/users/create";
 		const reqData = {
@@ -147,7 +147,7 @@ index.tsx에서 `<App/>` 컴포넌트를 감싼 `<React.StrictMode>` 태그를 �
 
 ### **6-1. 객체 array 중 특정 id의 값과 일치하는 요소(객체)의 index 반환하기**
 
-```
+```javascript
 let idx = todoDatas.findIndex((i) => i.id === path);
 ```
 
@@ -155,7 +155,7 @@ let idx = todoDatas.findIndex((i) => i.id === path);
 
 ### **6-2. 이전 혹은 다음 todo 불러오기**
 
-```
+```javascript
 const handlePrevTodo = async () => {
 		ctx.getPath(todoDatas[idx - 1].id);
 	};
